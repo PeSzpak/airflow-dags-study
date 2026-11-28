@@ -102,8 +102,8 @@ docker compose down --volumes   # also wipe the database
 
 - `1.PrimeiraDag.py`, `2.segundaDag.py` and `3.TerceiraDag.py` import `airflow.operators.bash`, which Airflow 3 still accepts with a `DeprecatedImportWarning`; `demo.py` imports the deprecated `airflow.utils.trigger_rule`. The current paths are `airflow.providers.standard.operators.bash` and `airflow.task.trigger_rule`.
 - `config/airflow.cfg` says `executor = LocalExecutor`, `SimpleAuthManager` and `load_examples = True`, but the environment variables in `docker-compose.yaml` override all three. Change these settings in the compose file, not in the `.cfg`.
-- `config/airflow.cfg` is a generated file with local `fernet_key`, `secret_key` and `jwt_secret` values. Fine for a local study setup; regenerate them before using it anywhere else.
-- `logs/`, `dags/__pycache__/` and `.env` are committed from past local runs.
+- `config/airflow.cfg` ships with `fernet_key`, `secret_key` and `jwt_secret` empty; Airflow generates them on first run. Set your own values to keep them stable across restarts.
+- `.env`, `logs/` and `__pycache__/` are gitignored; copy `.env.example` to `.env` to start.
 - The `demo.py` comments contain leftover `:contentReference[...]` citation markers.
 - The README states MIT, but there is no `LICENSE` file in the repo.
 
